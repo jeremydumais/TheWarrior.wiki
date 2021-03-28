@@ -1,0 +1,81 @@
+## Install the requirements
+
+The first step will be to ensure that the follow requirements are installed on your system :
+- gcc
+- cmake 3.10 +
+- qt 5.15.0 with the qtopengl module
+- conan
+- libsdl2-dev
+- libglm-dev
+- freeglut3-dev
+- libglew-dev
+- libsdl2-ttf-dev
+
+The following requirements will be installed via Conan during the build process :
+- boost/1.73.0
+- gtest/1.10.0
+- fmt/7.0.1
+- stb/20200203
+- freetype/2.10.4
+
+The next step is to clone the git repository :
+
+```bash
+git clone https://github.com/jeremydumais/TheWarrior.git
+cd TheWarrior
+mkdir build
+cd build
+```
+
+## Build the application
+
+### Debug mode
+```bash
+cmake ..
+cmake --build .
+```
+### Release mode
+```bash
+cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake --build .
+```
+
+## Install the application
+
+```bash
+sudo make install
+sudo ldconfig
+```
+
+## Launching the game
+
+```bash
+TheWarrior
+```
+
+## Launching the MapEditor
+
+```bash
+MapEditor
+```
+
+## Run the unit tests
+
+You can run every library tests manually like the example below : 
+```bash
+./bin/twModels_unittests
+```
+
+or you can run all the unit tests with the following script :
+```bash
+ctest --progress
+```
+
+![Unit tests example](https://raw.githubusercontent.com/jeremydumais/TheWarrior/medias/RunUnitTests.png)
+
+## Build the application without the unit tests
+
+```bash
+cmake -DBUILD_TESTING=off ..
+make
+```
