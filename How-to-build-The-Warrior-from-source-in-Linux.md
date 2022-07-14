@@ -59,6 +59,12 @@ TheWarrior
 MapEditor
 ```
 
+## Launching the ItemEditor
+
+```bash
+ItemEditor
+```
+
 ## Run the unit tests
 
 You can run every library tests manually like the example below : 
