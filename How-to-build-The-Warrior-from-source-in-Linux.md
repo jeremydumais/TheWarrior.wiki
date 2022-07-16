@@ -43,8 +43,7 @@ cmake --build .
 ## Install the application
 
 ```bash
-sudo make install
-sudo ldconfig
+sudo cmake --install . --prefix /usr
 ```
 
 ## Launching the game
