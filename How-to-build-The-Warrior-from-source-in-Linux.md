@@ -14,9 +14,9 @@ The first step will be to ensure that the follow requirements are installed on y
 The following requirements will be installed via Conan during the build process :
 - boost/1.73.0
 - gtest/1.10.0
-- fmt/7.0.1
-- stb/20200203
-- freetype/2.10.4
+- fmt/7.1.3
+- stb/20220909
+- freetype/2.13.0
 
 The next step is to clone the git repository :
 
@@ -25,18 +25,19 @@ git clone https://github.com/jeremydumais/TheWarrior.git
 cd TheWarrior
 mkdir build
 cd build
+conan install .. --output-folder=. --build=missing
 ```
 
 ## Build the application
 
 ### Debug mode
 ```bash
-cmake ..
+cmake .. -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake
 cmake --build .
 ```
 ### Release mode
 ```bash
-cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake .. -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build .
 ```
 
